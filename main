@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Student Ambassador Pitch</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Corrected Lucide script tag to auto-initialize icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/lucide.js"></script>
+    
+    <!-- Design Rationale:
+        - The new design focuses on a more dynamic and interactive user experience.
+        - Subtle, scroll-triggered animations draw the user's eye and make the page feel alive.
+        - A brighter, more gradient-focused color palette replaces the previous muted tones, providing a modern and energetic feel.
+        - Professional SVG icons from Lucide are used to enhance the visual language and improve clarity over generic emojis.
+        - The layout remains a linear, single-column narrative, but with improved spacing and visual hierarchy to guide the user's journey more effectively.
+        - The core functionality (tabs, chart, Gemini AI, TTS) is preserved, but the UI elements are restyled to be more engaging.
+    -->
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* A brighter off-white */
+            background-image: radial-gradient(at 0% 0%, #e0f2fe 0%, transparent 50%), radial-gradient(at 100% 100%, #e0e7ff 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+        .panel-card {
+            transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease-in-out;
+            transform: translateY(20px);
+            opacity: 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 15px 30px rgba(0, 0, 0, 0.05);
+        }
+        .panel-card.in-view {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .panel-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1), 0 4px 8px rgba(0, 0, 0, 0.08);
+        }
+        .tab.active {
+            border-color: #3b82f6;
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border-left-color: #ffffff;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .gradient-button {
+            background-image: linear-gradient(to right, #4c66ff, #6b4cff);
+        }
+        .gradient-button:hover {
+            background-image: linear-gradient(to right, #5c75ff, #7a5cff);
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <div class="container mx-auto px-4 py-8 md:py-16 max-w-4xl">
+
+        <header class="flex flex-col sm:flex-row justify-between items-center mb-12 md:mb-20">
+            <div class="text-left mb-6 sm:mb-0">
+                <h1 class="text-4xl md:text-5xl font-bold text-slate-900 mb-2">My Google Student Ambassador Pitch</h1>
+                <p class="text-lg text-slate-600">A creative and community-focused story.</p>
+            </div>
+            <button id="ttsButton" class="gradient-button text-white font-semibold py-3 px-6 rounded-full shadow-lg hover:shadow-xl transition-all flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-volume-2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                <span id="ttsButtonText">Read Pitch</span>
+            </button>
+        </header>
+
+        <main class="space-y-12 md:space-y-16">
+
+            <!-- Panel 1: Community and Open Source -->
+            <section id="panel-1" class="panel-card bg-white rounded-xl shadow-lg p-6 md:p-8 border border-slate-200">
+                <h2 class="text-2xl font-bold mb-4 text-slate-900">Community and Open Source</h2>
+                <p class="text-slate-600 mb-6">This section introduces my community-first philosophy, a foundational element of being a Google Student Ambassador.</p>
+                <div class="bg-indigo-50 border-l-4 border-indigo-400 rounded-r-lg p-6 flex items-center gap-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users-2 text-indigo-600"><path d="M14 19a6 6 0 0 0-12 0"/><circle cx="8" cy="9" r="4"/><path d="M22 19a6 6 0 0 0-6-6 4 4 0 1 0 0-8"/></svg>
+                    <div>
+                        <p class="text-slate-700 font-semibold italic">I’m a GSSoC CA, community-first,</p>
+                        <p class="text-slate-700 font-semibold italic">Spreading open source — that’s my thirst.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel 2: Google Expertise -->
+            <section id="panel-2" class="panel-card bg-white rounded-xl shadow-lg p-6 md:p-8 border border-slate-200">
+                <h2 class="text-2xl font-bold mb-4 text-slate-900">Google Expertise</h2>
+                <p class="text-slate-600 mb-6">Here, I highlight my passion for exploring Google's various products, from cloud services to AI, demonstrating a deep curiosity and practical knowledge.</p>
+                 <div class="bg-blue-50 border-l-4 border-blue-400 rounded-r-lg p-6 flex items-center gap-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cloud text-blue-600"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                    <div>
+                        <p class="text-blue-800 font-semibold">A Google Cloud Innovator too,</p>
+                        <p class="text-blue-800 font-semibold">Always exploring what Google can do! ☁️</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel 3: Practical Application -->
+            <section id="panel-3" class="panel-card bg-white rounded-xl shadow-lg p-6 md:p-8 border border-slate-200">
+                <h2 class="text-2xl font-bold mb-4 text-slate-900">Practical Application</h2>
+                <p class="text-slate-600 mb-6">This interactive section demonstrates how my passion translates into practical, creative action, from brainstorming with Gemini to creating new ideas for Google products.</p>
+                <div>
+                    <div class="border-b border-slate-200 mb-6">
+                        <nav class="flex -mb-px space-x-6" aria-label="Tabs">
+                            <button class="tab active whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm" data-tab="gemini">Gemini</button>
+                            <button class="tab whitespace-nowrap py-4 px-1 border-b-2 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 font-medium text-sm" data-tab="firebase">Firebase</button>
+                            <button class="tab whitespace-nowrap py-4 px-1 border-b-2 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 font-medium text-sm" data-tab="arcade">Arcade</button>
+                        </nav>
+                    </div>
+                    <div id="tab-content">
+                        <div class="tab-pane active" id="gemini">
+                            <h3 class="font-semibold text-lg mb-2 text-slate-800">Brainstorming with Gemini</h3>
+                            <p class="text-slate-600">I don’t just scroll, I research deep,</p>
+                            <p class="text-slate-600">From Gemini to Firebase, I lose sleep.</p>
+                            <p class="text-slate-600 mt-2">This is where I brainstorm features, games, and hacks, always pushing the boundaries of what's possible.</p>
+                        </div>
+                        <div class="tab-pane hidden" id="firebase">
+                            <h3 class="font-semibold text-lg mb-2 text-slate-800">Building with Firebase</h3>
+                            <p class="text-slate-600">My passion for research extends to back-end technologies like Firebase, where I can build and experiment with real-world applications and solutions.</p>
+                        </div>
+                         <div class="tab-pane hidden" id="arcade">
+                            <h3 class="font-semibold text-lg mb-2 text-slate-800">Ideas for Arcade Tracks</h3>
+                            <p class="text-slate-600">I’ve brainstormed features, games, and hacks,</p>
+                            <p class="text-slate-600">Even got cool ideas for Arcade tracks! 🎮</p>
+                            <p class="text-slate-600 mt-2">I have a creative side, and I'm constantly thinking about how to make learning and engagement more fun and interactive.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel 4: Leadership and Impact -->
+            <section id="panel-4" class="panel-card bg-white rounded-xl shadow-lg p-6 md:p-8 border border-slate-200">
+                <h2 class="text-2xl font-bold mb-4 text-slate-900">Leadership and Impact</h2>
+                <p class="text-slate-600 mb-6">This section highlights the results of my efforts—bringing tech, teamwork, and energy to campus events. The chart quantifies this impact, demonstrating a proven track record of success.</p>
+                <div class="chart-container">
+                    <canvas id="impactChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Panel 5: Conclusion and Call to Action -->
+            <section id="panel-5" class="panel-card bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-xl shadow-lg p-6 md:p-8">
+                <h2 class="text-2xl font-bold mb-4">Conclusion: My Perfect Blend</h2>
+                <p class="text-blue-100 mb-6">This final section synthesizes my core message, emphasizing that my unique blend of technical skill, teamwork, and community passion makes me the ideal candidate for the GSA role.</p>
+                <div class="bg-white/20 rounded-lg p-6">
+                    <p class="font-semibold text-lg italic">From campus events to coding nights,</p>
+                    <p class="font-semibold text-lg italic">I bring the energy, ideas, and lights.</p>
+                    <p class="font-semibold text-lg italic">Tech + teamwork is my perfect blend —</p>
+                    <p class="font-semibold text-lg italic">Let me be your GSA, your Google friend! 🌟</p>
+                </div>
+                <div class="text-center mt-8">
+                    <a href="#" class="bg-white text-indigo-600 font-bold py-3 px-8 rounded-full hover:bg-slate-100 transition-colors">Let's Build Together!</a>
+                </div>
+            </section>
+
+            <!-- Panel 6: Gemini AI Feature -->
+            <section id="panel-6" class="panel-card bg-white rounded-xl shadow-lg p-6 md:p-8 border border-slate-200">
+                <h2 class="text-2xl font-bold mb-4 text-slate-900">✨ AI-Powered Project Brainstormer</h2>
+                <p class="text-slate-600 mb-6">Enter a project idea below, and I'll use Gemini to act as a Google Student Ambassador and give you a strategic plan, recommending the best Google tools to help you succeed.</p>
+                <div class="flex flex-col md:flex-row gap-4 mb-6">
+                    <input type="text" id="projectInput" placeholder="e.g., 'A research paper on climate change' or 'Planning a campus event'" class="flex-grow rounded-lg border-slate-300 p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    <button id="generateButton" class="gradient-button text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                        <span id="generateButtonText">Generate Plan</span>
+                        <div id="spinner" class="spinner hidden"></div>
+                    </button>
+                </div>
+                <div id="planOutput" class="bg-slate-100 rounded-lg p-6 min-h-[100px] hidden">
+                    <p class="text-sm font-semibold text-slate-500 mb-2">Your Strategic Plan:</p>
+                    <div id="planContent" class="prose max-w-none text-slate-700"></div>
+                </div>
+            </section>
+        </main>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // The Lucide script tag now handles icon initialization automatically,
+            // so we can remove the explicit call to lucide.createIcons().
+            // lucide.createIcons();
+
+            // Intersection Observer for scroll-in animations
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.2
+            });
+
+            document.querySelectorAll('.panel-card').forEach(card => {
+                observer.observe(card);
+            });
+
+
+            // Tab functionality
+            const tabs = document.querySelectorAll('.tab');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const targetId = tab.dataset.tab;
+
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    tabPanes.forEach(pane => {
+                        if (pane.id === targetId) {
+                            pane.classList.remove('hidden');
+                            pane.classList.add('active');
+                        } else {
+                            pane.classList.add('hidden');
+                            pane.classList.remove('active');
+                        }
+                    });
+                });
+            });
+
+            // Chart.js functionality
+            const ctx = document.getElementById('impactChart').getContext('2d');
+            const impactChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Before GSA Help', 'After Using Google Tools'],
+                    datasets: [{
+                        label: 'Project Efficiency & Confidence',
+                        data: [30, 95],
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.5)',
+                            'rgba(54, 162, 235, 0.5)'
+                        ],
+                        borderColor: [
+                            'rgba(255, 99, 132, 1)',
+                            'rgba(54, 162, 235, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%'
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += context.parsed.y + '%';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Gemini API - Brainstormer Functionality
+            const generateButton = document.getElementById('generateButton');
+            const generateButtonText = document.getElementById('generateButtonText');
+            const projectInput = document.getElementById('projectInput');
+            const planOutput = document.getElementById('planOutput');
+            const planContent = document.getElementById('planContent');
+            const spinner = document.getElementById('spinner');
+
+            generateButton.addEventListener('click', async () => {
+                const projectIdea = projectInput.value.trim();
+                if (!projectIdea) {
+                    planContent.innerHTML = '<p class="text-red-500">Please enter a project idea.</p>';
+                    planOutput.classList.remove('hidden');
+                    return;
+                }
+
+                planContent.innerHTML = '';
+                planOutput.classList.remove('hidden');
+                spinner.classList.remove('hidden');
+                generateButtonText.textContent = 'Generating...';
+                generateButton.disabled = true;
+
+                const prompt = `As a Google Student Ambassador, provide a concise strategic plan for the following project, suggesting relevant Google tools and a clear, step-by-step approach. The project is: "${projectIdea}"`;
+
+                const chatHistory = [{ role: "user", parts: [{ text: prompt }] }];
+                const payload = { contents: chatHistory };
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error(`API error: ${response.statusText}`);
+                    }
+                    
+                    const result = await response.json();
+                    const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    
+                    if (text) {
+                        planContent.innerHTML = text.replace(/\n/g, '<br>');
+                    } else {
+                        planContent.innerHTML = '<p class="text-red-500">Could not generate a plan. Please try again.</p>';
+                    }
+                } catch (error) {
+                    console.error('Fetch error:', error);
+                    planContent.innerHTML = `<p class="text-red-500">An error occurred: ${error.message}. Please try again.</p>`;
+                } finally {
+                    spinner.classList.add('hidden');
+                    generateButtonText.textContent = 'Generate Plan';
+                    generateButton.disabled = false;
+                }
+            });
+
+            // Gemini API - TTS Functionality
+            const ttsButton = document.getElementById('ttsButton');
+            const ttsButtonText = document.getElementById('ttsButtonText');
+            let audioPlayer = null;
+            
+            const fullPitchText = `I'm a GSSoC CA, community-first, Spreading open source — that’s my thirst. A Google Cloud Innovator too, Always exploring what Google can do! I don’t just scroll, I research deep, From Gemini to Firebase, I lose sleep. I’ve brainstormed features, games, and hacks, Even got cool ideas for Arcade tracks! From campus events to coding nights, I bring the energy, ideas, and lights. Tech + teamwork is my perfect blend — Let me be your GSA, your Google friend!`;
+
+            const pcmToWav = (pcm, sampleRate) => {
+                const buffer = new ArrayBuffer(44 + pcm.length * 2);
+                const view = new DataView(buffer);
+                const writeString = (view, offset, string) => {
+                    for (let i = 0; i < string.length; i++) {
+                        view.setUint8(offset + i, string.charCodeAt(i));
+                    }
+                };
+                writeString(view, 0, 'RIFF');
+                view.setUint32(4, 36 + pcm.length * 2, true);
+                writeString(view, 8, 'WAVE');
+                writeString(view, 12, 'fmt ');
+                view.setUint32(16, 16, true);
+                view.setUint16(20, 1, true);
+                view.setUint16(22, 1, true);
+                view.setUint32(24, sampleRate, true);
+                view.setUint32(28, sampleRate * 2, true);
+                view.setUint16(32, 2, true);
+                view.setUint16(34, 16, true);
+                writeString(view, 36, 'data');
+                view.setUint32(40, pcm.length * 2, true);
+                let offset = 44;
+                for (let i = 0; i < pcm.length; i++) {
+                    view.setInt16(offset, pcm[i], true);
+                    offset += 2;
+                }
+                return new Blob([view], { type: 'audio/wav' });
+            };
+
+            const base64ToArrayBuffer = (base64) => {
+                const binaryString = atob(base64);
+                const len = binaryString.length;
+                const bytes = new Uint8Array(len);
+                for (let i = 0; i < len; i++) {
+                    bytes[i] = binaryString.charCodeAt(i);
+                }
+                return bytes.buffer;
+            };
+
+            ttsButton.addEventListener('click', async () => {
+                if (audioPlayer && !audioPlayer.paused) {
+                    audioPlayer.pause();
+                    ttsButtonText.textContent = 'Read Pitch';
+                    return;
+                }
+
+                ttsButtonText.textContent = 'Generating...';
+                ttsButton.disabled = true;
+
+                const payload = {
+                    contents: [{
+                        parts: [{ text: fullPitchText }]
+                    }],
+                    generationConfig: {
+                        responseModalities: ["AUDIO"],
+                        speechConfig: {
+                            voiceConfig: {
+                                prebuiltVoiceConfig: { voiceName: "Puck" }
+                            }
+                        }
+                    },
+                    model: "gemini-2.5-flash-preview-tts"
+                };
+
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`API error: ${response.statusText}`);
+                    }
+
+                    const result = await response.json();
+                    const part = result?.candidates?.[0]?.content?.parts?.[0];
+                    const audioData = part?.inlineData?.data;
+                    const mimeType = part?.inlineData?.mimeType;
+
+                    if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                        const sampleRate = parseInt(mimeType.match(/rate=(\d+)/)[1], 10);
+                        const pcmData = base64ToArrayBuffer(audioData);
+                        const pcm16 = new Int16Array(pcmData);
+                        const wavBlob = pcmToWav(pcm16, sampleRate);
+                        const audioUrl = URL.createObjectURL(wavBlob);
+                        
+                        if (audioPlayer) {
+                            audioPlayer.pause();
+                            URL.revokeObjectURL(audioPlayer.src);
+                        }
+
+                        audioPlayer = new Audio(audioUrl);
+                        audioPlayer.play();
+                        ttsButtonText.textContent = 'Pause';
+
+                        audioPlayer.onended = () => {
+                            ttsButtonText.textContent = 'Read Pitch';
+                            ttsButton.disabled = false;
+                        };
+                    } else {
+                        throw new Error("Invalid audio data from API.");
+                    }
+                } catch (error) {
+                    console.error('TTS error:', error);
+                    ttsButtonText.textContent = 'Error';
+                    setTimeout(() => ttsButtonText.textContent = 'Read Pitch', 2000);
+                } finally {
+                    if (!audioPlayer || audioPlayer.paused) {
+                        ttsButton.disabled = false;
+                    }
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
